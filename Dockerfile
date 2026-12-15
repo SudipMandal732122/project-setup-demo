@@ -2,6 +2,11 @@
 # Node.js runtime
 FROM node:24.23.0-bookworm-slim
 
+# Install OpenSSL required by Prisma
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends openssl \
+    && rm -rf /var/lib/apt/lists/*
+
 # Application working directory
 WORKDIR /app
 
